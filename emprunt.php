@@ -56,7 +56,6 @@
                             echo "<tr>";
                             echo "<td>" . $emprunt->titre . "</td>";
                             echo "<td>" . $emprunt->prenom . " " . $emprunt->nom . "</td>";
-                            echo "<td>" . date('d/m/Y', strtotime($emprunt->dateemprunt)) . "</td>";
                             echo "</tr>";
                         }
                         

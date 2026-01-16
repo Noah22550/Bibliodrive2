@@ -11,14 +11,19 @@ if (!isset($_SESSION['mel'])) {
 // Ajouter un livre au panier
 if (isset($_GET['emprunter'])) {
     $nolivre = $_GET['emprunter'];
-    $requete = "SELECT livre.titre, auteur.nom, auteur.prenom 
-                FROM livre 
-                INNER JOIN auteur ON livre.noauteur = auteur.noauteur 
-                WHERE livre.nolivre = '$nolivre'";
-    $resultat = $connexion->query($requete);
-    $livre = $resultat->fetch(PDO::FETCH_OBJ);
-    
-    $_SESSION['panier'][$nolivre] = $livre->titre . ' - ' . $livre->prenom . ' ' . $livre->nom;
+
+    $requete = $connexion->prepare("
+        SELECT livre.titre, auteur.nom, auteur.prenom
+        FROM livre
+        INNER JOIN auteur ON livre.noauteur = auteur.noauteur
+        WHERE livre.nolivre = ?
+    ");
+    $requete->execute([$nolivre]);
+    $livre = $requete->fetch(PDO::FETCH_OBJ);
+
+    if ($livre) {
+        $_SESSION['panier'][$nolivre] = $livre->titre . ' - ' . $livre->prenom . ' ' . $livre->nom;
+    }
 }
 
 // Supprimer un livre du panier
@@ -28,10 +33,16 @@ if (isset($_GET['annuler'])) {
 
 // Valider le panier
 if (isset($_GET['valider']) && !empty($_SESSION['panier'])) {
+
+    $requete = $connexion->prepare("
+        INSERT INTO emprunter (mel, nolivre, dateemprunt)
+        VALUES (?, ?, NOW())
+    ");
+
     foreach ($_SESSION['panier'] as $nolivre => $info) {
-        $requete = "INSERT INTO emprunter (mel, nolivre, dateemprunt) VALUES ('{$_SESSION['mel']}', '$nolivre', NOW())";
-        $connexion->query($requete);
+        $requete->execute([$_SESSION['mel'], $nolivre]);
     }
+
     unset($_SESSION['panier']);
     $message = "✅ Emprunts validés !";
 }
