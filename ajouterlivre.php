@@ -2,7 +2,7 @@
     include 'config.php';
      // Vérifier si l'utilisateur est connecté
         if (!isset($_SESSION['mel'])) {
-            echo "<div class='container mt-4'><div class='alert alert-warning'>⚠️ Vous devez être connecté pour ajouter un membre.</div></div>";
+            echo "<div class='container mt-4'><div class='alert alert-warning'>⚠️ Vous devez être connecté pour ajouter un membre.</div>";
             include('inscription.php');
             exit();
     }
