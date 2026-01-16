@@ -1,19 +1,11 @@
  <?php 
     include 'config.php';
-<<<<<<< HEAD
-    if(!isset($_SESSION['mel'])){
-        echo "<div class='container mt-4'><div class='alert alert-danger'>❌ Accès refusé. Veuillez vous connecter en tant qu'administrateur.</div></div>";
-        include('inscription.php');
-        exit();
-    }
-=======
      // Vérifier si l'utilisateur est connecté
         if (!isset($_SESSION['mel'])) {
             echo "<div class='container mt-4'><div class='alert alert-warning'>⚠️ Vous devez être connecté pour ajouter un membre.</div></div>";
             include('inscription.php');
             exit();
         }
->>>>>>> bc07587db45ca10e11b64355e76176d0460337a6
 ?>
 <!DOCTYPE html>
 <html>
