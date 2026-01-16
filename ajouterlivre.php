@@ -25,9 +25,13 @@ $stmt->execute();
             <div class="mb-3">
                 <label for="noauteur" class="form-label">Auteur:</label>
                 <select name="noauteur" class="form-control" id="noauteur" required>
-                    <?php while ($auteur = $stmt->fetch(PDO::FETCH_OBJ)): ?>
-                        <option value="<?= $auteur->noauteur ?>"><?= $auteur->prenom . ' ' . $auteur->nom ?></option>
-                    <?php endwhile; ?>
+                <?php 
+                    while ($auteur = $stmt->fetch(PDO::FETCH_OBJ)) {
+                    echo '<option value="' . $auteur->noauteur . '">'
+                        . $auteur->prenom . ' ' . $auteur->nom .
+                        '</option>';
+                }
+                ?>
                 </select>
             </div>
             <div class="mb-3">
